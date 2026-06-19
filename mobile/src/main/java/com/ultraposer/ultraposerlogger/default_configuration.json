@@ -1,0 +1,184 @@
+[
+    {
+        "title": "PHONE INERTIAL SENSORS",
+        "isClickable": -1,
+        "isChecked": -1
+    },
+    {
+        "title": "Phone Accelerometer",
+        "description": "Linear Acceleration",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 250
+        }
+    },
+    {
+        "title": "Phone Gravity",
+        "description": "Gravity Vector",
+        "isClickable": 0,
+        "isChecked": 0
+    },
+    {
+        "title": "Phone Gyroscope",
+        "description": "Rotationi Rate",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 250
+        }
+    },
+    {
+        "title": "Phone Orientation",
+        "description": "Device Orientation",
+        "isClickable": 0,
+        "isChecked": 0
+    },
+    {
+        "title": "Phone Audio",
+        "description": "Device Audio Recording",
+        "isClickable": 0,
+        "isChecked": 0,
+        "configs": {
+            "sample_rate": 48000,
+            "policies": [
+                {
+                    "id": "GPS Audio",
+                    "description": "Allow phone audio when GPS at home",
+                    "controlSensor": "Phone Location",
+                    "operator": "in",
+                    "value": ["latitude val", "longtitude val"],
+                    "operation": "clickable"
+                },
+                {
+                    "id": "Test Using Accelerometer", 
+                    "description": "not clickable if acc on",
+                    "controlSensor": "Phone Accelerometer",
+                    "operator": "on",
+                    "operation": "unclickable"
+                }
+            ]
+        }
+    },
+    {
+        "title": "PHONE ULTRASOUND SENSORS",
+        "isClickable": -1,
+        "isChecked": -1
+    },
+    {
+        "title": "Phone Ultrasound Doppler",
+        "description": "Single Frequency Ultrasound",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 48000
+        }
+    },
+    {
+        "title": "Phone Ultrasound Range-Doppler",
+        "description": "Zadoff-Chu Ultrasound",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 48000
+        }
+    },
+    {
+        "title": "WATCH INERTIAL SENSORS",
+        "isClickable": -1,
+        "isChecked": -1
+    },
+    {
+        "title": "Watch Accelerometer",
+        "description": "Linear Acceleration",
+        "isClickable": 1,
+        "isChecked": 1
+    },
+    {
+        "title": "Watch Gravity",
+        "description": "Gravity Vector",
+        "isClickable": 0,
+        "isChecked": 0
+    },
+    {
+        "title": "Watch Gyroscope",
+        "description": "Rotation Rate",
+        "isClickable": 1,
+        "isChecked": 1
+    },
+    {
+        "title": "Watch Orientation",
+        "description": "Device Orientation",
+        "isClickable": 0,
+        "isChecked": 0
+    },
+    {
+        "title": "WATCH ULTRASOUND SENSORS",
+        "isClickable": -1,
+        "isChecked": -1
+    },
+    {
+        "title": "Watch Ultrasound Doppler",
+        "description": "Single Frequency Ultrasound",
+        "isClickable": 1,
+        "isChecked": 1
+    },
+    {
+        "title": "Watch Ultrasound Range-Doppler",
+        "description": "Zadoff-Chu Ultrasound",
+        "isClickable": 1,
+        "isChecked": 1
+    },
+    {
+        "title": "PHONE NON-INERTIAL SENSORS",
+        "isClickable": -1,
+        "isChecked": -1
+    },
+    {
+        "title": "Phone Magnetometer",
+        "description": "Magnetic Heading",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 25
+        }
+    },
+    {
+        "title": "Phone Barometer",
+        "description": "Altitude & Pressure",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 25
+        }
+    },
+    {
+        "title": "Phone Location",
+        "description": "GPS Location",
+        "isClickable": 0,
+        "isChecked": 0
+    },
+    {
+        "title": "ESENSE EARBUD SENSORS",
+        "isClickable": -1,
+        "isChecked": -1
+    },
+    {
+        "title": "eSense Earbud Accelerometer",
+        "description": "Accelerometer",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 25
+        }
+    },
+    {
+        "title": "eSense Earbud Gyroscope",
+        "description": "Gyroscope",
+        "isClickable": 1,
+        "isChecked": 1,
+        "configs": {
+            "sample_rate": 25
+        }
+    }
+]

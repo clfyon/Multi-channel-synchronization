@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/IPTextView"
+        android:layout_width="121dp"
+        android:layout_height="48dp"
+        android:text="Hello World!"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.191"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.05" />
+
+    <!-- 新增 EditText 控件 Watch-->
+    <EditText
+        android:id="@+id/editTextWatchIP"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:autofillHints="address"
+        android:hint="Enter Watch IP"
+        android:inputType="text"
+        android:minHeight="48dp"
+        android:text="192.168.50.92"
+        app:layout_constraintBottom_toTopOf="@id/btnConnectWatch"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/IPTextView"
+        app:layout_constraintWidth_percent="0.7" />
+
+
+    <!--新增 EditText 控件 PI-->
+
+    <EditText
+        android:id="@+id/editTextPiIP"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:autofillHints="address"
+        android:hint="Enter Pi IP"
+        android:inputType="text"
+        android:minHeight="48dp"
+        android:text="192.168.43.193"
+        app:layout_constraintTop_toBottomOf="@id/editTextWatchIP"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.7" />
+
+    <EditText
+        android:id="@+id/editTextArIP"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:autofillHints="address"
+        android:hint="Enter AR Glass IP"
+        android:inputType="text"
+        android:minHeight="48dp"
+        android:text="192.168.43.186"
+        app:layout_constraintTop_toBottomOf="@id/editTextPiIP"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.7" />
+
+
+    <Button
+        android:id="@+id/btnConnectWatch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Connect Watch + Pi"
+
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.793"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.049"
+        tools:ignore="MissingConstraints"
+        
+        
+        
+        
+        
+        />
+
+    <!--<Button
+        android:id="@+id/btnConnectWatch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Connect Watch"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.793"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.049"
+        tools:ignore="MissingConstraints" />-->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="357dp"
+        android:layout_height="435dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/viewSetting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@android:drawable/ic_menu_more"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.945" />
+
+    <Button
+        android:id="@+id/btnDataCollect"
+        android:layout_width="218dp"
+        android:layout_height="50dp"
+        android:text="Start Recording"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.792"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.958" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
