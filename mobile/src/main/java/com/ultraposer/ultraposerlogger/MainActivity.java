@@ -44,6 +44,9 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ArrayAdapter;
+import android.widget.AdapterView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.content.BroadcastReceiver;
@@ -118,8 +121,11 @@ public class MainActivity extends AppCompatActivity implements DataClient.OnData
 
     // UI View
     private Button buttonWatchConnect, buttonDataCollect;
+    private Button buttonSaveDeviceIP;
     private RecyclerView recyclerViewSensors;
     private TextView textViewIPAddress;
+    private Spinner spinnerDeviceIP;
+    private EditText editTextDeviceIP;
     private SensorAdapter sensorAdapter;
     private ImageView viewSetting;
 
@@ -233,6 +239,63 @@ public class MainActivity extends AppCompatActivity implements DataClient.OnData
     private boolean isLongPress = false;
     private Runnable runnable;
     private Handler watchHandler = new Handler(Looper.getMainLooper());
+    private static final String DEVICE_WATCH = "Watch";
+    private static final String DEVICE_PI = "Pi";
+    private static final String DEVICE_AR = "AR Glass";
+    private static final String[] DEVICE_IP_OPTIONS = {DEVICE_WATCH, DEVICE_PI, DEVICE_AR};
+    private final HashMap<String, String> deviceIpMap = new HashMap<>();
+
+    private void setupDeviceIpEditor() {
+        deviceIpMap.put(DEVICE_WATCH, "192.168.50.92");
+        deviceIpMap.put(DEVICE_PI, "192.168.43.193");
+        deviceIpMap.put(DEVICE_AR, "192.168.43.186");
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, DEVICE_IP_OPTIONS);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerDeviceIP.setAdapter(adapter);
+        spinnerDeviceIP.setSelection(0);
+        editTextDeviceIP.setText(deviceIpMap.get(DEVICE_WATCH));
+
+        spinnerDeviceIP.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedDevice = DEVICE_IP_OPTIONS[position];
+                editTextDeviceIP.setText(deviceIpMap.get(selectedDevice));
+                textViewIPAddress.setText(buildDeviceIpStatusText());
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
+
+        buttonSaveDeviceIP.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveSelectedDeviceIp(true);
+            }
+        });
+    }
+
+    private void saveSelectedDeviceIp(boolean showToast) {
+        Object selectedItem = spinnerDeviceIP.getSelectedItem();
+        if (selectedItem == null) {
+            return;
+        }
+        String selectedDevice = selectedItem.toString();
+        String selectedIp = editTextDeviceIP.getText().toString().trim();
+        deviceIpMap.put(selectedDevice, selectedIp);
+        textViewIPAddress.setText(buildDeviceIpStatusText());
+        if (showToast) {
+            Toast.makeText(getBaseContext(), selectedDevice + " IP saved", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private String buildDeviceIpStatusText() {
+        return "Watch: " + deviceIpMap.get(DEVICE_WATCH)
+                + "  Pi: " + deviceIpMap.get(DEVICE_PI)
+                + "  AR: " + deviceIpMap.get(DEVICE_AR);
+    }
 
     @SuppressLint("ClickableViewAccessibility")
     @Override
@@ -247,6 +310,9 @@ public class MainActivity extends AppCompatActivity implements DataClient.OnData
         // Initialize UI components
         textViewIPAddress = findViewById(R.id.IPTextView);
         buttonWatchConnect = findViewById(R.id.btnConnectWatch);
+        buttonSaveDeviceIP = findViewById(R.id.btnSaveDeviceIP);
+        spinnerDeviceIP = findViewById(R.id.spinnerDeviceIP);
+        editTextDeviceIP = findViewById(R.id.editTextDeviceIP);
 
         buttonDataCollect = findViewById(R.id.btnDataCollect);
         recyclerViewSensors = findViewById(R.id.recyclerView);
@@ -258,15 +324,12 @@ public class MainActivity extends AppCompatActivity implements DataClient.OnData
 //        textViewIPAddress.setText("Watch IP Address: " + watchWiFiIP);
 //        buttonWatchConnect.setEnabled(true);
         /////////////////
-        textViewIPAddress.setText("Watch Wi-Fi IP");
+        setupDeviceIpEditor();
+        textViewIPAddress.setText(buildDeviceIpStatusText());
 //        buttonWatchConnect.setEnabled(false);
         buttonWatchConnect.setBackgroundColor(Color.BLACK);
         buttonWatchConnect.setTextColor(Color.WHITE);
         buttonWatchConnect.setEnabled(true);
-        EditText editTextWatchIP = findViewById(R.id.editTextWatchIP);
-        // modify PI's IP
-        EditText editTextPiIP = findViewById(R.id.editTextPiIP);
-        EditText editTextArIP = findViewById(R.id.editTextArIP);
 
         buttonDataCollect.setEnabled(true);
         buttonDataCollect.setBackgroundColor(Color.BLACK);
@@ -406,9 +469,10 @@ public class MainActivity extends AppCompatActivity implements DataClient.OnData
             @Override
             public void onClick(View v) {
                 Log.d(TAG, "Connect button clicked");
-                String watchIP = editTextWatchIP.getText().toString().trim();
-                String piIP = editTextPiIP.getText().toString().trim();
-                String arIP = editTextArIP.getText().toString().trim();
+                saveSelectedDeviceIp(false);
+                String watchIP = deviceIpMap.get(DEVICE_WATCH);
+                String piIP = deviceIpMap.get(DEVICE_PI);
+                String arIP = deviceIpMap.get(DEVICE_AR);
 
                 if (watchIP.isEmpty() || piIP.isEmpty() || arIP.isEmpty()) {
                     Toast.makeText(getBaseContext(), "Please enter Watch, Pi and AR IP addresses", Toast.LENGTH_SHORT).show();
@@ -452,11 +516,13 @@ public class MainActivity extends AppCompatActivity implements DataClient.OnData
                             buttonWatchConnect.setEnabled(false);
                             buttonWatchConnect.setText("Watch + Pi + AR Connected");
                             buttonWatchConnect.setBackgroundColor(Color.RED);
+                            textViewIPAddress.setText(buildDeviceIpStatusText());
                         } else {
                             String state = "Watch:" + watchConnected + " Pi:" + radarConnected + " AR:" + arConnected;
                             Toast.makeText(getBaseContext(), state, Toast.LENGTH_SHORT).show();
                             buttonWatchConnect.setText(state);
                             buttonWatchConnect.setBackgroundColor(Color.YELLOW);
+                            textViewIPAddress.setText(buildDeviceIpStatusText());
                         }
                     });
                 }).start();
