@@ -1,14 +1,26 @@
-# UltraPoserLogger App
+# Multi-channel-synchronization
 
- 1. Install "mobile" on the phone and "wear" on the watch. 
+Android phone and Wear OS data collection app for synchronized phone, watch, Raspberry Pi radar, and AR glasses experiments.
 
- 2. Launch the phone app first, then launch the watch app. The watch app will send its IP address to the phone once it's launched. After receiving the watch's IP, the phone app will show the IP. Then click the button " Connect Watch " on the phone app.
+## APK
 
- 3. Click the button "Start Recording" on the phone app. The phone and watch will start transmitting ultrasound and collect IMU data. After data collection is done, press the button "Stop Recording" for about 3 seconds to finsih the data collection.
+The latest debug APK is included at:
 
- 4. Check the saved files, the file path will be Main storage/Android/data/com.ultrapsoer.ultraposerlogger/files/"timestamps of the saved files". If data collection is sucessful, there should be six files in each foldler, including phone_audio.wav, watch_audio.wav, phone_acc.csv, phone_gyro.csv, watch_acc.csv, watch_gyro.csv. 
+```text
+apk/mobile-debug.apk
+```
 
+## Usage
 
+1. Install the `mobile` app on the phone and the `wear` app on the watch.
+2. Start the Raspberry Pi radar-only server and RayNeo AR glasses collector.
+3. Open the phone app and enter the Watch, Pi, and AR glasses IP addresses.
+4. Tap the connect button and confirm all three devices are connected.
+5. Tap `Start Recording` to start synchronized collection.
+6. Long-press/stop recording to stop all connected collectors.
 
+## Notes
 
-
+- Pi default IP in the current layout: `192.168.43.193`.
+- RayNeo AR glasses default IP in the current layout: `192.168.43.186`.
+- Phone sync metadata is saved in the generated `SyncMeta.csv`.
